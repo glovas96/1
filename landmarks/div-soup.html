@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Landmarks — только div</title>
+    <link rel="stylesheet" href="../styles/sandbox.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-header">
+        <span class="badge badge--bad">div-soup</span>
+        <h1>Та же раскладка без landmarks</h1>
+        <p>
+          Визуально похоже. Для AT — плоский поток без регионов, если не задать роли вручную. Сравните с
+          <a href="with-regions.html">семантической версией</a>.
+        </p>
+      </header>
+
+      <div class="site-layout site-layout--with-aside">
+        <div>
+          <strong>div.header</strong>
+          <p style="margin: 0.25rem 0 0; font-size: 0.875rem">Нет landmark</p>
+        </div>
+
+        <div>
+          <strong>div.nav</strong>
+          <ul style="margin: 0.5rem 0 0; padding-left: 1.25rem">
+            <li><a href="with-regions.html">Главная</a></li>
+            <li><a href="with-regions.html">Семантика</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Контент</h2>
+          <p>Нет элемента <code>main</code> — типичная «визуальная» главная зона.</p>
+        </div>
+
+        <div>
+          <p style="margin: 0; font-size: 0.875rem">Боковая колонка в div.</p>
+        </div>
+
+        <div>
+          <small>div.footer</small>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

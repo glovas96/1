@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Landmarks — семантическая разметка</title>
+    <link rel="stylesheet" href="../styles/sandbox.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+    <div class="page">
+      <header class="page-header">
+        <span class="badge badge--good">semantic</span>
+        <h1>Landmarks и навигация</h1>
+        <p>
+          Включите rotor landmarks (VO) или заголовки регионов в NVDA. Сравните с
+          <a href="div-soup.html">версией на div</a>.
+        </p>
+      </header>
+
+      <div class="site-layout site-layout--with-aside">
+        <header>
+          <strong>site header</strong>
+          <p style="margin: 0.25rem 0 0; font-size: 0.875rem">Логотип, краткое описание</p>
+        </header>
+
+        <nav aria-label="Основная">
+          <strong>nav</strong>
+          <ul style="margin: 0.5rem 0 0; padding-left: 1.25rem">
+            <li><a href="with-regions.html">Главная</a></li>
+            <li><a href="div-soup.html">Версия на div</a></li>
+          </ul>
+        </nav>
+
+        <main id="main-content">
+          <h2>Основной контент</h2>
+          <p>
+            Элемент <code>main</code> один на страницу. Скринридер может перейти сюда сразу после skip link или
+            через landmark «main».
+          </p>
+        </main>
+
+        <aside>
+          <h2 style="font-size: 1rem; margin: 0 0 0.5rem">Дополнительно</h2>
+          <p style="margin: 0; font-size: 0.875rem">Дополняющий контент, не дублирующий main.</p>
+        </aside>
+
+        <footer>
+          <small>Подвал сайта — <code>footer</code></small>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>
