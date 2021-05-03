@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Семантика и a11y — карта демо</title>
+    <link rel="stylesheet" href="styles/sandbox.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#demo-map">К демонстрациям</a>
+    <div class="page">
+      <header class="page-header">
+        <h1>Семантика, landmarks, формы, dialog</h1>
+        <p>
+          Статические страницы без сборки. Запуск: из корня репозитория
+          <code>python3 -m http.server</code>, затем открыть этот файл.
+        </p>
+      </header>
+
+      <nav aria-label="Разделы песочницы">
+        <ul style="margin: 0; padding-left: 1.25rem">
+          <li><a href="review/checklist.html">Чеклист a11y по этим разметкам</a></li>
+        </ul>
+      </nav>
+
+      <section id="demo-map" aria-labelledby="landmarks-heading" style="margin-top: 2rem">
+        <h2 id="landmarks-heading">Landmarks и каркас</h2>
+        <div class="map-grid">
+          <a class="map-card" href="landmarks/with-regions.html">
+            <strong>С регионами</strong>
+            <span><code>header</code>, <code>nav</code>, <code>main</code>, skip link</span>
+          </a>
+          <a class="map-card" href="landmarks/div-soup.html">
+            <strong>Только div</strong>
+            <span>Та же сетка без landmarks — сравнение в скринридере</span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="headings-heading" style="margin-top: 2rem">
+        <h2 id="headings-heading">Заголовки и outline</h2>
+        <div class="map-grid">
+          <a class="map-card" href="headings/good-outline.html">
+            <strong>Эталон</strong>
+            <span>Вложенные <code>h1</code>–<code>h3</code> без пропусков</span>
+          </a>
+          <a class="map-card" href="headings/skip-levels.html">
+            <strong>До</strong>
+            <span>Все подзаголовки как <code>h2</code></span>
+          </a>
+          <a class="map-card" href="headings/fixed-levels.html">
+            <strong>После</strong>
+            <span>Уровни приведены к структуре, не к размеру шрифта</span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="forms-heading" style="margin-top: 2rem">
+        <h2 id="forms-heading">Формы и таблицы</h2>
+        <div class="map-grid">
+          <a class="map-card" href="forms/sign-in.html">
+            <strong>Форма входа</strong>
+            <span><code>label</code>, <code>fieldset</code>, <code>aria-describedby</code></span>
+          </a>
+          <a class="map-card" href="forms/schedule-table.html">
+            <strong>Таблица данных</strong>
+            <span><code>caption</code>, <code>th scope</code></span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="keyboard-heading" style="margin-top: 2rem">
+        <h2 id="keyboard-heading">Клавиатура, кнопки, dialog</h2>
+        <div class="map-grid">
+          <a class="map-card" href="modals-keyboard/before/span-as-button.html">
+            <strong>«Кнопка» на span</strong>
+            <span>До — нет в tab order</span>
+          </a>
+          <a class="map-card" href="modals-keyboard/after/native-button.html">
+            <strong>Нативная кнопка</strong>
+            <span>После</span>
+          </a>
+          <a class="map-card" href="modals-keyboard/before/div-overlay.html">
+            <strong>Overlay на div</strong>
+            <span>До — фокус утекает</span>
+          </a>
+          <a class="map-card" href="modals-keyboard/after/dialog-element.html">
+            <strong><code>dialog</code></strong>
+            <span>После — <code>showModal()</code></span>
+          </a>
+          <a class="map-card" href="modals-keyboard/scenarios/skip-to-main.html">
+            <strong>Skip link</strong>
+            <span>Прыжок к <code>main</code></span>
+          </a>
+          <a class="map-card" href="modals-keyboard/scenarios/tablist-roving.html">
+            <strong>Вкладки</strong>
+            <span>Roving tabindex на tablist</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
