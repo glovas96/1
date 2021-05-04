@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Вход — нативная форма</title>
+    <link rel="stylesheet" href="../styles/sandbox.css" />
+  </head>
+  <body>
+    <div class="page">
+      <p class="back-link"><a href="schedule-table.html">таблица →</a></p>
+      <header class="page-header">
+        <h1>Вход в аккаунт</h1>
+        <p>Явные <code>label</code>, <code>fieldset</code> для группы опций, ошибка через <code>aria-invalid</code> и <code>aria-describedby</code>.</p>
+      </header>
+
+      <main>
+        <form class="panel" action="#" method="get" novalidate>
+          <fieldset style="border: 0; margin: 0; padding: 0">
+            <legend style="font-weight: 600; margin-bottom: 1rem">Учётные данные</legend>
+
+            <label for="email">Электронная почта</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              aria-describedby="email-hint"
+            />
+            <p id="email-hint" class="hint" style="margin-top: -0.5rem">Мы не пришлём спам.</p>
+
+            <label for="password">Пароль</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              aria-invalid="true"
+              aria-describedby="password-error"
+            />
+            <p id="password-error" class="field-error">Минимум 8 символов (демо-ошибка).</p>
+          </fieldset>
+
+          <fieldset style="border: 1px solid #d0d7de; border-radius: 0.25rem; padding: 0.75rem 1rem; margin: 1rem 0">
+            <legend style="padding: 0 0.25rem">Сеанс</legend>
+            <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: 400">
+              <input type="checkbox" name="remember" value="1" />
+              Запомнить на этом устройстве
+            </label>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit">Войти</button>
+            <button type="button" class="secondary">Забыли пароль?</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </body>
+</html>

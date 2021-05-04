@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Расписание — таблица данных</title>
+    <link rel="stylesheet" href="../styles/sandbox.css" />
+  </head>
+  <body>
+    <div class="page">
+      <p class="back-link"><a href="sign-in.html">← форма</a></p>
+      <header class="page-header">
+        <h1>Расписание занятий</h1>
+        <p>Заголовки строк и столбцов через <code>th scope</code>.</p>
+      </header>
+
+      <main class="panel">
+        <table>
+          <caption style="caption-side: top; text-align: left; padding-bottom: 0.75rem; font-weight: 600">
+            Неделя 12 — ауд. 3.14
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Время</th>
+              <th scope="col">Понедельник</th>
+              <th scope="col">Среда</th>
+              <th scope="col">Пятница</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">10:00</th>
+              <td>HTML semantics</td>
+              <td>CSS layout</td>
+              <td>a11y lab</td>
+            </tr>
+            <tr>
+              <th scope="row">14:00</th>
+              <td>—</td>
+              <td>Forms</td>
+              <td>Review</td>
+            </tr>
+          </tbody>
+        </table>
+      </main>
+    </div>
+  </body>
+</html>
