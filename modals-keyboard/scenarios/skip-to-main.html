@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skip to content</title>
+    <link rel="stylesheet" href="../../styles/sandbox.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#article">Перейти к содержимому</a>
+    <nav class="page" style="padding-bottom: 0" aria-label="Глобальная">
+      <ul style="display: flex; gap: 1rem; list-style: none; padding: 0; margin: 0">
+        <li><a href="tablist-roving.html">вкладки</a></li>
+        <li><a href="#">Контакты</a></li>
+        <li><a href="#">Блог</a></li>
+      </ul>
+    </nav>
+
+    <div class="page">
+      <header class="page-header">
+        <h1>Длинная шапка</h1>
+        <p>Первый Tab — skip link. Enter переносит к <code>#article</code>.</p>
+      </header>
+
+      <main id="article" tabindex="-1">
+        <article class="panel">
+          <h2>Статья</h2>
+          <p>Основной текст страницы.</p>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

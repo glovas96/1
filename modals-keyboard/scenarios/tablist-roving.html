@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roving tabindex — вкладки</title>
+    <link rel="stylesheet" href="../../styles/sandbox.css" />
+  </head>
+  <body>
+    <div class="page">
+      <p class="back-link"><a href="skip-to-main.html">← skip link</a></p>
+      <header class="page-header">
+        <h1>Вкладки с roving tabindex</h1>
+        <p>Tab попадает на tablist; стрелки ←/→ переключают вкладку (паттерн APG).</p>
+      </header>
+
+      <main class="panel">
+        <div role="tablist" aria-label="Настройки демо" class="toolbar">
+          <button type="button" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" tabindex="0">
+            Общие
+          </button>
+          <button type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">
+            Доступность
+          </button>
+          <button type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">
+            Другое
+          </button>
+        </div>
+
+        <div class="toolbar-panels">
+          <section role="tabpanel" id="panel-1" aria-labelledby="tab-1">Язык интерфейса, часовой пояс.</section>
+          <section role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+            Высокий контраст, уменьшить анимации.
+          </section>
+          <section role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>Экспорт настроек.</section>
+        </div>
+      </main>
+    </div>
+    <script>
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activateTab(index) {
+        tabs.forEach((tab, i) => {
+          const selected = i === index;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          panels[i].hidden = !selected;
+        });
+        tabs[index].focus();
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activateTab(index));
+        tab.addEventListener('keydown', (e) => {
+          let next = index;
+          if (e.key === 'ArrowRight') next = (index + 1) % tabs.length;
+          if (e.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+          if (e.key === 'Home') next = 0;
+          if (e.key === 'End') next = tabs.length - 1;
+          if (next !== index) {
+            e.preventDefault();
+            activateTab(next);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
