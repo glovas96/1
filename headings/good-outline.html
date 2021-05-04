@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Иерархия заголовков — пример</title>
+    <link rel="stylesheet" href="../styles/sandbox.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-header">
+        <h1>Документация продукта</h1>
+        <p>Корректный outline: один h1, вложенные h2/h3 без пропусков уровней.</p>
+      </header>
+
+      <main>
+        <section class="panel">
+          <h2>Введение</h2>
+          <p>Краткое описание раздела.</p>
+
+          <h3>Для кого</h3>
+          <p>Аудитория и предпосылки.</p>
+
+          <h3>Что понадобится</h3>
+          <p>Браузер, клавиатура, скринридер по желанию.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Установка</h2>
+          <p>Шаги установки.</p>
+
+          <h3>macOS</h3>
+          <p>Команды для macOS.</p>
+
+          <h3>Windows</h3>
+          <p>Команды для Windows.</p>
+        </section>
+
+        <section class="panel">
+          <h2>См. также</h2>
+          <p>
+            Сравните с антипаттерном:
+            <a href="skip-levels.html">до</a> и
+            <a href="fixed-levels.html">после</a>.
+          </p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
