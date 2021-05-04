@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Чеклист a11y — по демо</title>
+    <link rel="stylesheet" href="../styles/sandbox.css" />
+  </head>
+  <body>
+    <div class="page">
+      <p class="back-link"><a href="../map.html">← карта демо</a></p>
+      <header class="page-header">
+        <h1>Чеклист на реальных разметках</h1>
+        <p>Отмечайте вручную после Tab / VoiceOver rotor / NVDA. Ссылки ведут на страницу, где пункт проверяется.</p>
+      </header>
+
+      <main class="panel">
+        <h2 style="margin-top: 0">Страница и навигация</h2>
+        <ul style="line-height: 1.8; padding-left: 1.25rem">
+          <li>
+            <label><input type="checkbox" disabled /> Skip link виден при фокусе и ведёт в <code>main</code></label>
+            — <a href="../landmarks/with-regions.html">landmarks</a>,
+            <a href="../modals-keyboard/scenarios/skip-to-main.html">skip-сценарий</a>
+          </li>
+          <li>
+            <label><input type="checkbox" disabled /> Один <code>main</code> на страницу, landmarks различимы</label>
+            — <a href="../landmarks/with-regions.html">с регионами</a> vs <a href="../landmarks/div-soup.html">div</a>
+          </li>
+          <li>
+            <label><input type="checkbox" disabled /> У <code>nav</code> есть доступное имя (<code>aria-label</code>)</label>
+            — <a href="../landmarks/with-regions.html">landmarks</a>
+          </li>
+          <li>
+            <label><input type="checkbox" disabled /> Иерархия заголовков без скачков уровней</label>
+            — <a href="../headings/good-outline.html">эталон</a>,
+            <a href="../headings/skip-levels.html">сломанный</a>
+          </li>
+        </ul>
+
+        <h2>Формы и данные</h2>
+        <ul style="line-height: 1.8; padding-left: 1.25rem">
+          <li>
+            <label><input type="checkbox" disabled /> У каждого поля есть видимый <code>label</code></label>
+            — <a href="../forms/sign-in.html">форма</a>
+          </li>
+          <li>
+            <label><input type="checkbox" disabled /> Ошибка связана через <code>aria-describedby</code> / <code>aria-invalid</code></label>
+            — <a href="../forms/sign-in.html">форма</a>
+          </li>
+          <li>
+            <label><input type="checkbox" disabled /> У таблицы есть <code>caption</code> и осмысленные <code>th</code></label>
+            — <a href="../forms/schedule-table.html">расписание</a>
+          </li>
+        </ul>
+
+        <h2>Клавиатура и модалки</h2>
+        <ul style="line-height: 1.8; padding-left: 1.25rem">
+          <li>
+            <label><input type="checkbox" disabled /> Интерактив — только фокусируемые элементы (<code>button</code>, <code>a href</code>)</label>
+            — <a href="../modals-keyboard/before/span-as-button.html">до</a> /
+            <a href="../modals-keyboard/after/native-button.html">после</a>
+          </li>
+          <li>
+            <label><input type="checkbox" disabled /> При открытой модалке Tab не уходит на фон</label>
+            — <a href="../modals-keyboard/before/div-overlay.html">overlay</a> vs
+            <a href="../modals-keyboard/after/dialog-element.html">dialog</a>
+          </li>
+          <li>
+            <label><input type="checkbox" disabled /> Во вкладках: Tab на список, стрелки между вкладками</label>
+            — <a href="../modals-keyboard/scenarios/tablist-roving.html">tablist</a>
+          </li>
+        </ul>
+
+        <p class="hint">Чекбоксы намеренно не связаны с хранилищем — это шпаргалка для ручного прогона, не приложение.</p>
+      </main>
+    </div>
+  </body>
+</html>
